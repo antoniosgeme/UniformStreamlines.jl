@@ -81,10 +81,10 @@ str = evenstream(xs, ys, u, v;
 
 ```julia
 str = evenstream(xs, ys, (x, y) -> sin(π*x) * cos(π*y), (x, y) -> 0.2y)
-c = colorize(str, :norm)
+colors = colorize(str, :norm)
 
 # Makie
-streamlines(str; color=colors, color=:viridis)
+streamlines(str; color=colors, colormap=:viridis)
 ```
 
 Built-in color symbols: `:norm` (or `:speed`), `:vx` (or `:u`), `:vy` (or `:v`), `:vz` (or `:w`), `:x`, `:y`, `:z`, or pass any `(pos, vel) -> scalar` function.
@@ -117,8 +117,8 @@ u(x, y) = (x+1)^2 + y^2 < 1 ? NaN : x + y
 v(x, y) = (x+1)^2 + y^2 < 1 ? NaN : x - y
 
 str = evenstream(xs, ys, u, v)
-c = colorize(str,:norm)
-streamlines(str; color=c, colormap=:coolwarm, linewidth=2)
+colors = colorize(str,:norm)
+streamlines(str; color=colors, colormap=:coolwarm, linewidth=2)
 
 ```
 
